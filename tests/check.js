@@ -1,0 +1,11 @@
+"use strict";
+const assert=require("node:assert/strict"),P=require("../web/planner"),G=require("../web/game"),F=require("../web/physics"),L=require("../web/language");
+let q=P.plan(P.example);assert.deepEqual(q.missing,[]);let g=new G.Game(q.spec);assert.equal(g.state.values.crystals,0);g.move(1,0);assert.equal(g.state.values.crystals,1);g.move(1,1);assert.throws(()=>g.move(2,1));assert(g.u.verify());
+let other=P.plan("title New market\nsize 1 1\nmovement none\nresource gold 5 0 20\nresource food 0 0 5\nrule buy action * if gold ge 2 -> add gold -2 and add food 1\nrule finish action * if food ge 2 -> win");
+assert.deepEqual(other.missing,[]);g=new G.Game(other.spec);g.act("buy");g.act("buy");assert.equal(g.state.values.gold,1);assert.equal(g.state.values.food,2);assert.throws(()=>g.act("buy"));g.act("finish");assert.equal(g.state.outcome,"win");assert(g.evidence().verified);
+assert(P.plan("make an infinite multiplayer VR game").missing.length);assert.throws(()=>new G.Game(P.empty()));
+const ref={origin:{title:"Transitive relation"},body:"for all a, b and c ∈ X, if a R b and b R c, then a R c."};let p=P.relationPlan(ref,"Transitive relation");assert.deepEqual(p.plan,["compose","direct","direct"]);assert.equal(P.relationPlan(ref,"Wrong title"),null);let c={id:"web-test",source:ref.origin,plan:p.plan,digest:"fixture"};q=P.plan("title New graph\nsize 3 1\nmovement graph\nlink 0 0 1 0\nlink 1 0 2 0\nrelation Transitive relation\nobject goal 2 0\nrule finish enter goal -> win",[c]);assert.deepEqual(q.missing,[]);g=new G.Game(q.spec,[c]);assert(g.moves().some(x=>x[0]===2));g.move(2,0);assert.equal(g.state.outcome,"win");assert(g.u.verify());
+assert(F.nullGeodesic(2.4).captured);assert(!F.nullGeodesic(3.5).captured);assert(Math.abs(F.radiusKm(0)-2.953)<.01);assert.equal(P.plan(P.physicsExample).missing.length,0);
+assert(L.execute("(admit source A) (admit source B) (admit source (rule A B C)) (step A B (rule A B C)) (find C) (verify)").verified);
+assert.throws(()=>L.execute("(shell echo)"));assert.throws(()=>L.parse("("));
+console.log("PASS: two independently specified games, conditional actions, invalid movement, web relation fixture and graph composition, black-hole integration, symbolic execution, replay, rejection.");
