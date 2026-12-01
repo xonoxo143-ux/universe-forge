@@ -1,0 +1,11 @@
+Universe Forge — source verification
+Date: 2026-12-01
+
+Public machine.js SHA-256: 50e1ed953682e8daf6af2fa431fdcd45ccddd9609bf65b423018adaf5bdfa1f1
+Machine correspondence: byte-identical to the approved Program 77 portable kernel.
+Existing Node test suite: passed.
+
+Related historical work: https://github.com/openai/universe
+OpenAI Universe is an archived environment and agent-training platform. This reference is not a runtime dependency, affiliation or claim of equivalent capability.
+
+Public reference retrieval returned the Transitive relation article; its current text did not satisfy the existing executable-relation extractor. No unsupported operation was recruited.

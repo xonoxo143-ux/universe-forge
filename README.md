@@ -19,3 +19,7 @@ This is a research prototype, not general natural-language game generation, gene
 Run \`node tests/check.js\`, then serve the \`web/\` directory with any static HTTP server. The browser can export its state and evidence. No build dependencies.
 
 Source provenance: machine.js is the existing Program 77 portable C8 correspondence; physics.js ports the Program 77 null-geodesic calculation. planner.js ports the bounded public-source relation extractor and adds a declarative planner; game.js and language.js are public-edition adapters. No claim of universal equivalence to the private runtime.
+
+## Verification and related work
+
+[Public verification record](https://xonoxo143-ux.github.io/universe-forge/verification.txt). [OpenAI Universe](https://github.com/openai/universe) is a related historical environment/agent architecture, not a dependency of Forge.
