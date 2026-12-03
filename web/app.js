@@ -102,3 +102,55 @@ document.querySelector('[data-tab="geometry"]').onclick=openGeometry;
 $("geoTick").oninput=renderGeometry;
 $("geoAdvance").onclick=()=>{if(!geoContract)return;$("geoTick").value=String(Math.min(36,Number($("geoTick").value)+1));renderGeometry()};
 $("geoReset").onclick=()=>{$("geoTick").value="0";renderGeometry()};
+
+let inspector=null,inspectCamera={scale:1,x:0,y:0,angle:0};
+const svgns="http://www.w3.org/2000/svg";
+function svgElement(tag,attrs,label){const e=document.createElementNS(svgns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(label!==undefined)e.textContent=label;return e}
+function graphCamera(){const c=inspectCamera,w=600/c.scale,h=420/c.scale;$("inspectGraph").setAttribute("viewBox",[300+c.x-w/2,210+c.y-h/2,w,h].join(" "))}
+function moveInspector(id,d){try{inspector.navigate(id,d);renderInspector()}catch(e){notice("inspectStatus",e)}}
+function renderInspector(){
+ if(!inspector)return;
+ const n=inspector.node,opts=inspector.options(),graph=$("inspectGraph");
+ text("inspectTitle",n.label);text("inspectDescription",n.description);graph.replaceChildren();
+ const groups=$("inspectRelations");groups.replaceChildren();
+ const labels={down:"Zoom in · constitution",up:"Zoom out · containing model",across:"Move across · related subjects",representation:"Representation · referent"};
+ for(const [d,label] of Object.entries(labels)){
+  const group=opts.filter(o=>o.direction===d);if(!group.length)continue;
+  groups.append(el("h3",label));const box=el("div",undefined,"actions");
+  for(const o of group){const b=el("button",o.label,"quiet");b.title=o.relation;b.onclick=()=>moveInspector(o.id,d);box.append(b)}groups.append(box)
+ }
+ const actionBox=$("inspectActions");actionBox.replaceChildren();
+ const available={
+  geometry:["Open space · time · boundary",()=>openGeometry()],
+  physics:["Realize black-hole & light model",()=>{try{const p=P.plan(P.physicsExample);if(p.missing.length)throw Error("Physics contract unresolved");realize(p.spec)}catch(e){notice("inspectStatus",e)}}],
+  language:["Inspect contextual meaning",()=>{tab("language");loadPublishedExample("context.rel")}],
+  inquiry:["Inspect incantation",()=>{tab("language");loadPublishedExample("path.rel")}],
+  game:["Prepare example game",()=>{$("intent").value=P.example;const p=P.plan(P.example);$("spec").value=JSON.stringify(p.spec,null,2);tab("construct")}]
+ };
+ for(const a of n.actions){const [label,fn]=available[a];const b=el("button",label,"primary");b.onclick=fn;actionBox.append(b)}
+ const unique=[...new Map(opts.map(o=>[o.id,o])).values()];
+ const positions=unique.map((o,j)=>{const t=(j/Math.max(1,unique.length))*Math.PI*2+inspectCamera.angle;return {o,x:300+215*Math.cos(t),y:210+150*Math.sin(t)}});
+ for(const p of positions)graph.append(svgElement("line",{x1:300,y1:210,x2:p.x,y2:p.y,stroke:"#52647c","stroke-width":1.3}));
+ for(const p of positions){
+  const g=svgElement("g",{role:"button",tabindex:"0","aria-label":p.o.direction+": "+p.o.label,style:"cursor:pointer"});
+  g.append(svgElement("rect",{x:p.x-70,y:p.y-16,width:140,height:32,rx:8,fill:"#18263a",stroke:"#9ab9ff"}),svgElement("text",{x:p.x,y:p.y+4,fill:"#eaf1fc","font-size":11,"text-anchor":"middle"},p.o.label));
+  g.onclick=()=>moveInspector(p.o.id,p.o.direction);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();moveInspector(p.o.id,p.o.direction)}};graph.append(g)
+ }
+ graph.append(svgElement("rect",{x:220,y:187,width:160,height:46,rx:10,fill:"#17443f",stroke:"#62dfce","stroke-width":2}),svgElement("text",{x:300,y:215,fill:"#eaf1fc","font-size":13,"text-anchor":"middle"},n.label));
+ graphCamera();text("inspectStatus",inspector.moves+" selected transitions · "+(inspector.w.verify()?"Replay verified":"Replay failed")+" · Model time unchanged");
+ text("inspectHistory",JSON.stringify(inspector.w.events.slice(-4),null,2));
+}
+async function openInspector(){
+ tab("inspect");if(!inspector){try{const response=await fetch("./library/navigation.json");if(!response.ok)throw Error("Public navigation unavailable");const source=await response.text();if(source.length>100000)throw Error("Public navigation size limit");inspector=new ForgeNavigation.Inspector(JSON.parse(source))}catch(e){notice("inspectStatus",e);return}}renderInspector()
+}
+document.querySelector('[data-tab="inspect"]').onclick=openInspector;
+$("inspectReset").onclick=()=>{if(inspector){inspector.reset();renderInspector()}};
+$("inspectZoomIn").onclick=()=>{inspectCamera.scale=Math.min(3,inspectCamera.scale*1.2);graphCamera()};
+$("inspectZoomOut").onclick=()=>{inspectCamera.scale=Math.max(.65,inspectCamera.scale/1.2);graphCamera()};
+$("inspectRotate").onclick=()=>{inspectCamera.angle+=Math.PI/6;renderInspector()};
+$("inspectCameraReset").onclick=()=>{inspectCamera={scale:1,x:0,y:0,angle:0};renderInspector()};
+let inspectDrag=null;
+$("inspectGraph").onpointerdown=e=>{if(e.target.closest("g[role=button]"))return;inspectDrag=[e.clientX,e.clientY,inspectCamera.x,inspectCamera.y];e.currentTarget.setPointerCapture(e.pointerId)};
+$("inspectGraph").onpointermove=e=>{if(!inspectDrag)return;const r=e.currentTarget.getBoundingClientRect(),k=600/(Math.max(1,r.width)*inspectCamera.scale);inspectCamera.x=inspectDrag[2]-(e.clientX-inspectDrag[0])*k;inspectCamera.y=inspectDrag[3]-(e.clientY-inspectDrag[1])*k;graphCamera()};
+$("inspectGraph").onpointerup=$("inspectGraph").onpointercancel=()=>{inspectDrag=null};
+openInspector();

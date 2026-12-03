@@ -1,0 +1,990 @@
+{
+  "format": "forge-constitution-navigation-v1",
+  "root": "stage",
+  "nodes": [
+    {
+      "id": "stage",
+      "label": "Stage",
+      "description": "A containing model for geometry, recurrence, physics and language.",
+      "actions": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "space",
+      "label": "Space",
+      "description": "Domain of positions and configurations; triangle is the symbolic projection.",
+      "actions": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "time",
+      "label": "Time",
+      "description": "Periodic coordinate and ordered occurrences in this example, not physical time itself.",
+      "actions": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "boundary",
+      "label": "Boundary",
+      "description": "Declared model limit; geometric containment differs from permission.",
+      "actions": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "triangle",
+      "label": "Triangle",
+      "description": "Three vertices and three edges enclose a region.",
+      "actions": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "point",
+      "label": "Point",
+      "description": "An addressable position; a Pointspace reference may also identify a whole.",
+      "actions": []
+    },
+    {
+      "id": "line",
+      "label": "Line",
+      "description": "Connection between points.",
+      "actions": []
+    },
+    {
+      "id": "circle",
+      "label": "Circle",
+      "description": "Constant distance from a center in the declared plane.",
+      "actions": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "phase",
+      "label": "Phase",
+      "description": "Position within the 12-tick recurrence.",
+      "actions": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "occurrence",
+      "label": "Occurrence",
+      "description": "A particular tick; equal phase does not erase history.",
+      "actions": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "square",
+      "label": "Square",
+      "description": "Four equal sides and right angles, enclosing the projection.",
+      "actions": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "containment",
+      "label": "Containment",
+      "description": "Triangle inside circle inside square; differences retained.",
+      "actions": [
+        "geometry"
+      ]
+    },
+    {
+      "id": "physics",
+      "label": "Physics model",
+      "description": "Bounded Schwarzschild light-ray model, distinct from symbolic triangle geometry.",
+      "actions": [
+        "physics"
+      ]
+    },
+    {
+      "id": "black-hole",
+      "label": "Black hole",
+      "description": "A spacetime region from which signals cannot escape to distant observers. Here: nonrotating, uncharged model.",
+      "actions": [
+        "physics"
+      ]
+    },
+    {
+      "id": "light",
+      "label": "Light",
+      "description": "Electromagnetic radiation. Geometric optics represents propagation by null rays.",
+      "actions": [
+        "physics",
+        "language"
+      ]
+    },
+    {
+      "id": "mass",
+      "label": "Mass",
+      "description": "Model parameter determining the Schwarzschild horizon radius.",
+      "actions": [
+        "physics"
+      ]
+    },
+    {
+      "id": "horizon",
+      "label": "Event horizon",
+      "description": "Schwarzschild model horizon coordinate: 2GM/c².",
+      "actions": [
+        "physics"
+      ]
+    },
+    {
+      "id": "ray",
+      "label": "Light ray",
+      "description": "Geometric-optics path computed by the existing solver.",
+      "actions": [
+        "physics"
+      ]
+    },
+    {
+      "id": "language",
+      "label": "Language",
+      "description": "Representations, meanings and operations are distinct.",
+      "actions": [
+        "language"
+      ]
+    },
+    {
+      "id": "black-hole-word",
+      "label": "“black hole”",
+      "description": "A written phrase referring to a concept, not the physical object.",
+      "actions": []
+    },
+    {
+      "id": "light-word",
+      "label": "“light”",
+      "description": "A word with several contextual meanings.",
+      "actions": [
+        "language"
+      ]
+    },
+    {
+      "id": "letters-black-hole",
+      "label": "Letters: black hole",
+      "description": "b · l · a · c · k · space · h · o · l · e",
+      "actions": []
+    },
+    {
+      "id": "letters-light",
+      "label": "Letters: light",
+      "description": "l · i · g · h · t",
+      "actions": []
+    },
+    {
+      "id": "context",
+      "label": "Context",
+      "description": "Conditions and role under which a representation is interpreted.",
+      "actions": [
+        "language"
+      ]
+    },
+    {
+      "id": "incantation",
+      "label": "Incantation",
+      "description": "Recoverable composition of operative relationships; inquiry is not activation.",
+      "actions": [
+        "inquiry"
+      ]
+    },
+    {
+      "id": "game",
+      "label": "Game",
+      "description": "Bounded world with rules, state, actions and recorded consequences.",
+      "actions": [
+        "game"
+      ]
+    }
+  ],
+  "edges": [
+    [
+      "stage",
+      "space",
+      "down",
+      "model constituent"
+    ],
+    [
+      "space",
+      "stage",
+      "up",
+      "containing model"
+    ],
+    [
+      "stage",
+      "time",
+      "down",
+      "model constituent"
+    ],
+    [
+      "time",
+      "stage",
+      "up",
+      "containing model"
+    ],
+    [
+      "stage",
+      "boundary",
+      "down",
+      "model constituent"
+    ],
+    [
+      "boundary",
+      "stage",
+      "up",
+      "containing model"
+    ],
+    [
+      "stage",
+      "physics",
+      "down",
+      "model constituent"
+    ],
+    [
+      "physics",
+      "stage",
+      "up",
+      "containing model"
+    ],
+    [
+      "stage",
+      "language",
+      "down",
+      "model constituent"
+    ],
+    [
+      "language",
+      "stage",
+      "up",
+      "containing model"
+    ],
+    [
+      "stage",
+      "game",
+      "down",
+      "model constituent"
+    ],
+    [
+      "game",
+      "stage",
+      "up",
+      "containing model"
+    ],
+    [
+      "space",
+      "time",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "space",
+      "boundary",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "space",
+      "physics",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "space",
+      "language",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "space",
+      "game",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "time",
+      "space",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "time",
+      "boundary",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "time",
+      "physics",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "time",
+      "language",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "time",
+      "game",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "boundary",
+      "space",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "boundary",
+      "time",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "boundary",
+      "physics",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "boundary",
+      "language",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "boundary",
+      "game",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "physics",
+      "space",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "physics",
+      "time",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "physics",
+      "boundary",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "physics",
+      "language",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "physics",
+      "game",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "language",
+      "space",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "language",
+      "time",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "language",
+      "boundary",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "language",
+      "physics",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "language",
+      "game",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "game",
+      "space",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "game",
+      "time",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "game",
+      "boundary",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "game",
+      "physics",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "game",
+      "language",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "space",
+      "triangle",
+      "down",
+      "model constituent"
+    ],
+    [
+      "triangle",
+      "space",
+      "up",
+      "containing model"
+    ],
+    [
+      "triangle",
+      "point",
+      "down",
+      "model constituent"
+    ],
+    [
+      "point",
+      "triangle",
+      "up",
+      "containing model"
+    ],
+    [
+      "triangle",
+      "line",
+      "down",
+      "model constituent"
+    ],
+    [
+      "line",
+      "triangle",
+      "up",
+      "containing model"
+    ],
+    [
+      "point",
+      "line",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "line",
+      "point",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "time",
+      "circle",
+      "down",
+      "model constituent"
+    ],
+    [
+      "circle",
+      "time",
+      "up",
+      "containing model"
+    ],
+    [
+      "time",
+      "phase",
+      "down",
+      "model constituent"
+    ],
+    [
+      "phase",
+      "time",
+      "up",
+      "containing model"
+    ],
+    [
+      "time",
+      "occurrence",
+      "down",
+      "model constituent"
+    ],
+    [
+      "occurrence",
+      "time",
+      "up",
+      "containing model"
+    ],
+    [
+      "circle",
+      "phase",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "circle",
+      "occurrence",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "phase",
+      "circle",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "phase",
+      "occurrence",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "occurrence",
+      "circle",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "occurrence",
+      "phase",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "boundary",
+      "square",
+      "down",
+      "model constituent"
+    ],
+    [
+      "square",
+      "boundary",
+      "up",
+      "containing model"
+    ],
+    [
+      "boundary",
+      "containment",
+      "down",
+      "model constituent"
+    ],
+    [
+      "containment",
+      "boundary",
+      "up",
+      "containing model"
+    ],
+    [
+      "square",
+      "containment",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "containment",
+      "square",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "physics",
+      "black-hole",
+      "down",
+      "model constituent"
+    ],
+    [
+      "black-hole",
+      "physics",
+      "up",
+      "containing model"
+    ],
+    [
+      "physics",
+      "light",
+      "down",
+      "model constituent"
+    ],
+    [
+      "light",
+      "physics",
+      "up",
+      "containing model"
+    ],
+    [
+      "black-hole",
+      "light",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "light",
+      "black-hole",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "black-hole",
+      "mass",
+      "down",
+      "model constituent"
+    ],
+    [
+      "mass",
+      "black-hole",
+      "up",
+      "containing model"
+    ],
+    [
+      "black-hole",
+      "horizon",
+      "down",
+      "model constituent"
+    ],
+    [
+      "horizon",
+      "black-hole",
+      "up",
+      "containing model"
+    ],
+    [
+      "mass",
+      "horizon",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "horizon",
+      "mass",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "light",
+      "ray",
+      "down",
+      "model constituent"
+    ],
+    [
+      "ray",
+      "light",
+      "up",
+      "containing model"
+    ],
+    [
+      "language",
+      "black-hole-word",
+      "down",
+      "model constituent"
+    ],
+    [
+      "black-hole-word",
+      "language",
+      "up",
+      "containing model"
+    ],
+    [
+      "language",
+      "light-word",
+      "down",
+      "model constituent"
+    ],
+    [
+      "light-word",
+      "language",
+      "up",
+      "containing model"
+    ],
+    [
+      "language",
+      "context",
+      "down",
+      "model constituent"
+    ],
+    [
+      "context",
+      "language",
+      "up",
+      "containing model"
+    ],
+    [
+      "language",
+      "incantation",
+      "down",
+      "model constituent"
+    ],
+    [
+      "incantation",
+      "language",
+      "up",
+      "containing model"
+    ],
+    [
+      "black-hole-word",
+      "light-word",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "black-hole-word",
+      "context",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "black-hole-word",
+      "incantation",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "light-word",
+      "black-hole-word",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "light-word",
+      "context",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "light-word",
+      "incantation",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "context",
+      "black-hole-word",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "context",
+      "light-word",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "context",
+      "incantation",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "incantation",
+      "black-hole-word",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "incantation",
+      "light-word",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "incantation",
+      "context",
+      "across",
+      "shared containing model"
+    ],
+    [
+      "black-hole-word",
+      "letters-black-hole",
+      "down",
+      "model constituent"
+    ],
+    [
+      "letters-black-hole",
+      "black-hole-word",
+      "up",
+      "containing model"
+    ],
+    [
+      "light-word",
+      "letters-light",
+      "down",
+      "model constituent"
+    ],
+    [
+      "letters-light",
+      "light-word",
+      "up",
+      "containing model"
+    ],
+    [
+      "black-hole",
+      "black-hole-word",
+      "representation",
+      "represented by"
+    ],
+    [
+      "black-hole-word",
+      "black-hole",
+      "representation",
+      "refers to"
+    ],
+    [
+      "light",
+      "light-word",
+      "representation",
+      "represented by"
+    ],
+    [
+      "light-word",
+      "light",
+      "representation",
+      "refers to"
+    ],
+    [
+      "triangle",
+      "circle",
+      "across",
+      "related"
+    ],
+    [
+      "circle",
+      "triangle",
+      "across",
+      "related"
+    ],
+    [
+      "circle",
+      "square",
+      "across",
+      "related"
+    ],
+    [
+      "square",
+      "circle",
+      "across",
+      "related"
+    ]
+  ],
+  "rules": [
+    [
+      "rule",
+      [
+        "focus",
+        {
+          "v": "scope"
+        },
+        {
+          "v": "need"
+        },
+        {
+          "v": "point"
+        }
+      ],
+      [
+        "warranted-relation",
+        {
+          "v": "scope"
+        },
+        {
+          "v": "need"
+        },
+        {
+          "v": "point"
+        },
+        {
+          "v": "next"
+        },
+        {
+          "v": "direction"
+        }
+      ],
+      [
+        "candidate-direction",
+        {
+          "v": "scope"
+        },
+        {
+          "v": "need"
+        },
+        {
+          "v": "point"
+        },
+        {
+          "v": "next"
+        },
+        {
+          "v": "direction"
+        }
+      ]
+    ],
+    [
+      "rule",
+      [
+        "focus",
+        {
+          "v": "scope"
+        },
+        {
+          "v": "need"
+        },
+        {
+          "v": "point"
+        }
+      ],
+      [
+        "candidate-direction",
+        {
+          "v": "scope"
+        },
+        {
+          "v": "need"
+        },
+        {
+          "v": "point"
+        },
+        {
+          "v": "next"
+        },
+        {
+          "v": "direction"
+        }
+      ],
+      [
+        "focus",
+        {
+          "v": "scope"
+        },
+        {
+          "v": "need"
+        },
+        {
+          "v": "next"
+        }
+      ]
+    ]
+  ],
+  "scope": "Selected model relations, not a claim of intrinsic physical constituents. Navigation is observation, not world activation."
+}

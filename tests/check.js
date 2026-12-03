@@ -48,3 +48,17 @@ assert.deepEqual(m.marker,geo.model(contract,12).marker);assert.notEqual(m.tick,
 assert.throws(()=>geo.model(contract,37));assert.throws(()=>geo.model(contract,0.5));
 assert.throws(()=>geo.model({...contract,definitions:{...contract.definitions,radius:2}},0));
 console.log("PASS: nested geometry, nonzero gaps, recurrence and distinct occurrences, invalid scope rejected");
+
+const nav=require("../web/navigation");
+const navSpec=JSON.parse(fs.readFileSync(path.join(lib,"navigation.json"),"utf8"));
+const inspect=new nav.Inspector(navSpec);
+assert.equal(inspect.focus,"stage");
+assert.throws(()=>inspect.navigate("black-hole","down"));
+for(const [id,d] of [["physics","down"],["black-hole","down"],["light","across"],["light-word","representation"],["letters-light","down"],["light-word","up"],["light","representation"],["physics","up"],["stage","up"]])inspect.navigate(id,d);
+assert.equal(inspect.focus,"stage");assert.equal(inspect.moves,9);assert(inspect.w.verify());
+for(const [a,b,d] of navSpec.edges){
+ const q=new nav.Inspector({...navSpec,root:a});assert(q.options().some(o=>o.id===b&&o.direction===d));q.navigate(b,d);assert.equal(q.focus,b);assert(q.w.verify());
+}
+assert.throws(()=>new nav.Inspector({...navSpec,rules:[]}));
+assert.throws(()=>new nav.Inspector({...navSpec,nodes:[...navSpec.nodes,{id:"bad",label:"Bad",description:"Bad",actions:["shell"]}]}));
+console.log("PASS: "+navSpec.nodes.length+" public nodes, "+navSpec.edges.length+" navigation relationships, replay and invalid action rejection");
