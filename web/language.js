@@ -21,6 +21,18 @@ function execute(s){
  if(expressions.length>100)throw Error("Operation limit");
  for(const expr of expressions){if(!Array.isArray(expr)||!expr.length)throw Error("Explicit operation required");let [op,...a]=expr,r;
  switch(op){
+ case"inquire":{
+  const bindings={},roles=["this","that","relature","therefore"];let projection=null;
+  for(const entry of a){
+   if(!Array.isArray(entry)||entry.length!==2)throw Error("Invalid inquiry role");
+   const [k,v]=entry;
+   if(k==="project"){if(projection!==null||!roles.includes(v))throw Error("Invalid projection");projection=v}
+   else{if(!roles.includes(k)||Object.hasOwn(bindings,k))throw Error("Invalid or repeated inquiry role");bindings[k]=v}
+  }
+  r=C.completions(w,bindings,1000);
+  if(projection!==null)r.projection=r.witnesses.map(c=>c[roles.indexOf(projection)]);
+  r.activation=false;break;
+ }
  case"term":if(a.length!==1)throw Error("term arity");r=a[0];break;
  case"admit":if(a.length!==2)throw Error("admit arity");r=w.admit(...a);break;
  case"find":if(a.length!==1)throw Error("find arity");r=w.available.filter(t=>findMatch(a[0],t));break;

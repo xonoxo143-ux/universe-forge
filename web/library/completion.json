@@ -1,0 +1,4427 @@
+{
+  "cases": [
+    {
+      "attempts": 0,
+      "bindings": [],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [],
+      "budget": 1,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 5,
+      "bindings": [],
+      "budget": 5,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 16,
+      "bindings": [],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ],
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "elsewhere"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "elsewhere"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 5,
+      "bindings": [
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 16,
+      "bindings": [
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 5,
+      "bindings": [
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 16,
+      "bindings": [
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ],
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "elsewhere"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "elsewhere"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 5,
+      "bindings": [
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 16,
+      "bindings": [
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ],
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "elsewhere"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "elsewhere"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ],
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "elsewhere"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "elsewhere"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ],
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "elsewhere"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "elsewhere"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ],
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "elsewhere"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "elsewhere"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": false,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 4,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 0,
+      "complete": false,
+      "witnesses": []
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 5,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 1,
+      "bindings": [
+        [
+          "this",
+          [
+            "path",
+            "start",
+            "middle"
+          ]
+        ],
+        [
+          "that",
+          [
+            "path",
+            "middle",
+            "destination"
+          ]
+        ],
+        [
+          "relature",
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ]
+        ],
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": [
+        [
+          [
+            "path",
+            "start",
+            "middle"
+          ],
+          [
+            "path",
+            "middle",
+            "destination"
+          ],
+          [
+            "rule",
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "y"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "y"
+              },
+              {
+                "v": "z"
+              }
+            ],
+            [
+              "path",
+              {
+                "v": "x"
+              },
+              {
+                "v": "z"
+              }
+            ]
+          ],
+          [
+            "path",
+            "start",
+            "destination"
+          ]
+        ]
+      ]
+    },
+    {
+      "attempts": 0,
+      "bindings": [
+        [
+          "this",
+          [
+            "missing"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": []
+    },
+    {
+      "attempts": 16,
+      "bindings": [
+        [
+          "therefore",
+          [
+            "path",
+            "start",
+            "unknown"
+          ]
+        ]
+      ],
+      "budget": 1000,
+      "complete": true,
+      "witnesses": []
+    }
+  ],
+  "format": "forge-public-completion-v1",
+  "foundation": "C11",
+  "kernel_sha256": "0a061a8fa3f68bed538011739508e09b93faf385985645d15fb5781bae642ed3",
+  "scope": "Synthetic finite completion fixtures; not full kernel equivalence.",
+  "seed": [
+    [
+      "path",
+      "start",
+      "middle"
+    ],
+    [
+      "path",
+      "middle",
+      "destination"
+    ],
+    [
+      "path",
+      "middle",
+      "elsewhere"
+    ],
+    [
+      "rule",
+      [
+        "path",
+        {
+          "v": "x"
+        },
+        {
+          "v": "y"
+        }
+      ],
+      [
+        "path",
+        {
+          "v": "y"
+        },
+        {
+          "v": "z"
+        }
+      ],
+      [
+        "path",
+        {
+          "v": "x"
+        },
+        {
+          "v": "z"
+        }
+      ]
+    ]
+  ]
+}

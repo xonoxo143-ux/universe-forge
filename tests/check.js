@@ -9,3 +9,20 @@ assert(F.nullGeodesic(2.4).captured);assert(!F.nullGeodesic(3.5).captured);asser
 assert(L.execute("(admit source A) (admit source B) (admit source (rule A B C)) (step A B (rule A B C)) (find C) (verify)").verified);
 assert.throws(()=>L.execute("(shell echo)"));assert.throws(()=>L.parse("("));
 console.log("PASS: two independently specified games, conditional actions, invalid movement, web relation fixture and graph composition, black-hole integration, symbolic execution, replay, rejection.");
+
+// Private-derived, explicitly public synthetic reference data.
+const fs=require("node:fs"),path=require("node:path"),C=require("../web/machine");
+const lib=path.join(__dirname,"../web/library");
+const receipt=JSON.parse(fs.readFileSync(path.join(lib,"completion.json"),"utf8"));
+assert.equal(receipt.format,"forge-public-completion-v1");
+const scope=new C.Universe(receipt.seed),before=scope.observe();
+for(const row of receipt.cases){
+ const actual=C.completions(scope,Object.fromEntries(row.bindings),row.budget);
+ assert.deepEqual(actual,{witnesses:row.witnesses,attempts:row.attempts,complete:row.complete});
+ assert.deepEqual(scope.observe(),before);
+}
+assert(scope.verify());
+const example=L.execute(fs.readFileSync(path.join(lib,"path.rel"),"utf8"));
+assert.deepEqual(example.output[3].projection,[["path","middle","destination"]]);
+assert.equal(example.output[3].activation,false);assert(example.verified);
+console.log("PASS: "+receipt.cases.length+" C11 completion comparisons and recruited text-only example");

@@ -1,6 +1,6 @@
 # Universe Forge — public edition
 
-A self-contained browser research and construction environment using the Universe project's C8 JavaScript correspondence. No server, API key, account, private knowledge vault, local model, or ChatGPT session required. GitHub Actions verifies and deploys the static site.
+A self-contained browser research and construction environment using the Universe project's C8 JavaScript forward engine and bounded C11 completion correspondence. No server, API key, account, private knowledge vault, local model, or ChatGPT session required. GitHub Actions verifies and deploys the static site.
 
 ## License and commercial use
 
@@ -16,7 +16,7 @@ Copyright © 2026 Universe Forge copyright holders. **No unauthorized commercial
 
 ## Boundaries
 
-This is a research prototype, not general natural-language game generation, general intelligence or a self-modifying system. The compiler uses explicit clauses and the existing C8 transition correspondence; arithmetic and game conditions are host contracts. Web extraction is narrow, and references are not automatically verified facts. Web access is subject to external availability; no user or private vault data is uploaded. The public edition contains only selected source and a public capability catalog; it does not synchronize with private development.
+This is a research prototype, not general natural-language game generation, general intelligence or a self-modifying system. The compiler uses explicit clauses and the existing C8 transition correspondence; arithmetic and game conditions are host contracts. Web extraction is narrow, and references are not automatically verified facts. Web access is subject to external availability; no user or private vault data is uploaded. The public edition contains only selected source and a public capability catalog; it receives selected, explicitly approved public projections from private development. It does not mirror private research or carry private access credentials.
 
 ## Development
 
@@ -27,3 +27,7 @@ Source provenance: machine.js is the existing Program 77 portable C8 corresponde
 ## Verification and related work
 
 [Public verification record](https://xonoxo143-ux.github.io/universe-forge/verification.txt). [OpenAI Universe](https://github.com/openai/universe) is a related historical environment/agent architecture, not a dependency of Forge.
+
+## Public reference distribution
+
+Actions verifies the selected public text example and synthetic C11 completion fixtures in web/library before Pages deployment. The browser can load and execute the example through Relature. This is a scoped correspondence, not a full C11 port or automatic private synchronization.

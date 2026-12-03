@@ -1,0 +1,5 @@
+(admit example (path start middle))
+(admit example (path middle destination))
+(admit example (rule (path ?x ?y) (path ?y ?z) (path ?x ?z)))
+(inquire (this (path start middle)) (therefore (path start destination)) (project that))
+(verify)

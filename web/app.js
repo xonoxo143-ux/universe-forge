@@ -53,3 +53,14 @@ $("observer").onclick=()=>{placing=!placing;$("observer").textContent=placing?"C
 $("space").onclick=e=>{if(!physics||!placing)return;const rect=e.currentTarget.getBoundingClientRect(),x=(e.clientX-rect.left)*e.currentTarget.width/rect.width,y=(e.clientY-rect.top)*e.currentTarget.height/rect.height;observers.push([(x-spaceGeometry.cx)/spaceGeometry.k,(spaceGeometry.cy-y)/spaceGeometry.k]);placing=false;$("observer").textContent="Place observer";renderPhysics()};
 $("runRel").onclick=()=>{try{text("relOutput",JSON.stringify(L.execute($("relSource").value),null,2))}catch(e){notice("relOutput",e)}};
 $("intent").value=P.example;$("spec").value=JSON.stringify(P.plan(P.example).spec,null,2);renderLibrary();text("status","Independent browser runtime");
+
+// Same-origin public data, no private repository token or arbitrary code execution.
+$("loadPublicSpell").onclick=async()=>{
+ try{
+  const response=await fetch("./library/path.rel");
+  if(!response.ok)throw Error("Published example unavailable");
+  const source=await response.text();
+  if(source.length>16000)throw Error("Published example exceeds source limit");
+  L.parse(source);$("relSource").value=source;text("relOutput","Public Relature example loaded; execute explicitly.");
+ }catch(e){notice("relOutput",e)}
+};

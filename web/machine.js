@@ -41,6 +41,20 @@ function faces(c){if(!Array.isArray(c)||c.length!==4||!term(c))throw Error("Expe
 class Bubble{constructor(parent,id,selected=[]){if(!term(id)||!selected.every(t=>term(t)&&parent.has(t)))throw Error("Unavailable seed");this.identity=clone(id);this.origin=parent.events.length;this.world=new Universe(selected)}
  integrate(receiver,t,allowRule=false){if(receiver===this.world||!term(t)||!this.world.has(t)||!this.world.verify()||rule(t)&&allowRule!==true)return false;return receiver.admit(["bubble",this.identity,String(this.origin),String(this.world.events.length)],t)}}
 function generate(w,a,b,c,source){let x=V("generator-left"),y=V("generator-right"),z=V("generator-output"),r=["rule",["input-patterns",x,y],["output-pattern",z],["rule",x,y,z]],l=["input-patterns",a,b],q=["output-pattern",c];for(const t of [r,l,q])if(!w.has(t))w.admit(source,t);let out=compose(l,q,r);if(!rule(out))throw Error("Invalid generated rule");if(!w.decompose(out).some(d=>eq(d,[l,q,r,out])))if(!w.step(l,q,r))throw Error("Generation failed");return out}
-const api={V,term,rule,compose,Universe,Bubble,faces,generate,repr,eq,order};
+// Bounded C11 completion correspondence; existing C8 forward engine retained.
+function completions(w,bindings={},budget=1000){
+ const roles=["this","that","relature","therefore"];
+ if(!Number.isSafeInteger(budget)||budget<0||Object.keys(bindings).some(k=>!roles.includes(k)||!term(bindings[k]))||("relature" in bindings&&!rule(bindings.relature)))throw Error("Invalid inquiry");
+ const available=w.available, selected=k=>k in bindings?(w.has(bindings[k])?[bindings[k]]:[]):available;
+ const left=selected("this"),right=selected("that"),rules=selected("relature").filter(rule);
+ let attempts=0,witnesses=[];
+ for(const a of left)for(const b of right)for(const r of rules){
+  if(attempts>=budget)return {witnesses,attempts,complete:false};
+  attempts++;const d=compose(a,b,r);
+  if(d!==null&&(!("therefore" in bindings)||eq(d,bindings.therefore)))witnesses.push([a,b,r,d]);
+ }
+ return {witnesses,attempts,complete:true};
+}
+const api={V,term,rule,compose,Universe,Bubble,faces,generate,repr,eq,order,completions};
 if(typeof module!=="undefined")module.exports=api;else root.Relature=api;
 })(globalThis);
