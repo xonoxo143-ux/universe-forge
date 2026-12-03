@@ -8,6 +8,8 @@ Copyright © 2026 Universe Forge copyright holders. **No unauthorized commercial
 
 ## What works
 
+- Record actual Relature transformations and inspect each accepted event and reconstructed intermediate state. Inquiry outputs remain distinct from realized changes. This is symbolic execution recording, not a neural-model thought trace.
+
 - Navigate a labeled public constitution graph using existing Relature rules: constituents, containing models, peers and word/referent relationships. Contextual controls recruit existing geometry, physics, language and games. Camera controls do not advance model time.\n\n- Explore the project triangle–circle–square space/time/boundary projection with measured gaps and a bounded recurrence control. This is declared plane geometry, not a physical spacetime theory.
 
 - Compose new bounded games from a declarative intention: positions, objects, resource state, conditions, effects, triggers and outcomes.

@@ -51,7 +51,29 @@ $("mass").oninput=()=>{if(physics){physics.mass=Number($("mass").value);renderPh
 $("addRay").onclick=()=>{if(!physics)return;try{const b=Number($("impact").value);physics=F.validate({...physics,rays:[...physics.rays,b]});current=physics;renderPhysics()}catch(e){notice("physicsInfo",e)}};
 $("observer").onclick=()=>{placing=!placing;$("observer").textContent=placing?"Click a location":"Place observer"};
 $("space").onclick=e=>{if(!physics||!placing)return;const rect=e.currentTarget.getBoundingClientRect(),x=(e.clientX-rect.left)*e.currentTarget.width/rect.width,y=(e.clientY-rect.top)*e.currentTarget.height/rect.height;observers.push([(x-spaceGeometry.cx)/spaceGeometry.k,(spaceGeometry.cy-y)/spaceGeometry.k]);placing=false;$("observer").textContent="Place observer";renderPhysics()};
-$("runRel").onclick=()=>{try{text("relOutput",JSON.stringify(L.execute($("relSource").value),null,2))}catch(e){notice("relOutput",e)}};
+let relRecord=null;
+function renderRelRecording(){
+ if(!relRecord)return;
+ try{
+  const k=Number($("relTick").value),r=L.recordedState(relRecord,k);
+  text("relTickStatus","Occurrence "+k+" / "+relRecord.events.length+" · Replay verified");
+  text("relEvent",JSON.stringify(r.event??"Initial empty scope",null,2));
+  text("relState",JSON.stringify(r.state,null,2));
+  $("relPrev").disabled=k===0;$("relNext").disabled=k===relRecord.events.length;
+ }catch(e){notice("relTickStatus",e)}
+}
+$("runRel").onclick=()=>{try{
+ relRecord=null;$("relRecording").hidden=true;
+ const result=L.execute($("relSource").value,true);
+ if(!result.verified)throw Error("Execution failed replay verification");
+ relRecord=result;text("relOutput",JSON.stringify({output:result.output,verified:result.verified},null,2));
+ $("relTick").max=String(result.events.length);$("relTick").value="0";
+ text("relFrames",JSON.stringify(result.frames,null,2));$("relRecording").hidden=false;renderRelRecording();
+}catch(e){notice("relOutput",e)}};
+$("relTick").oninput=renderRelRecording;
+$("relPrev").onclick=()=>{if(relRecord){$("relTick").value=String(Math.max(0,Number($("relTick").value)-1));renderRelRecording()}};
+$("relNext").onclick=()=>{if(relRecord){$("relTick").value=String(Math.min(relRecord.events.length,Number($("relTick").value)+1));renderRelRecording()}};
+$("relRecordEnd").onclick=()=>{if(relRecord){$("relTick").value=String(relRecord.events.length);renderRelRecording()}};
 $("intent").value=P.example;$("spec").value=JSON.stringify(P.plan(P.example).spec,null,2);renderLibrary();text("status","Independent browser runtime");
 
 // Same-origin public data, no private repository token or arbitrary code execution.
@@ -61,7 +83,7 @@ async function loadPublishedExample(name){
   if(!response.ok)throw Error("Published example unavailable");
   const source=await response.text();
   if(source.length>16000)throw Error("Published example exceeds source limit");
-  L.parse(source);$("relSource").value=source;text("relOutput","Public Relature example loaded; execute explicitly.");
+  L.parse(source);relRecord=null;$("relRecording").hidden=true;$("relSource").value=source;text("relOutput","Public Relature example loaded; execute explicitly.");
  }catch(e){notice("relOutput",e)}
 }
 $("loadPublicSpell").onclick=()=>loadPublishedExample("path.rel");

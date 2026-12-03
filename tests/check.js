@@ -62,3 +62,24 @@ for(const [a,b,d] of navSpec.edges){
 assert.throws(()=>new nav.Inspector({...navSpec,rules:[]}));
 assert.throws(()=>new nav.Inspector({...navSpec,nodes:[...navSpec.nodes,{id:"bad",label:"Bad",description:"Bad",actions:["shell"]}]}));
 console.log("PASS: "+navSpec.nodes.length+" public nodes, "+navSpec.edges.length+" navigation relationships, replay and invalid action rejection");
+
+// Record real interpreter events; reconstruct every prefix and compare with
+// separate explicit execution of the same input expressions.
+const recording=L.execute(fs.readFileSync(path.join(lib,"context.rel"),"utf8"),true);
+assert(recording.verified);assert.equal(recording.frames.length,9);
+assert.equal(recording.frames[4].eventCount,recording.frames[5].eventCount);
+assert.equal(recording.frames[6].eventCount,recording.frames[5].eventCount+1);
+const snapshot=JSON.stringify(recording);
+for(let k=0;k<=recording.events.length;k++){
+ const r=L.recordedState(recording,k);assert(r.verified);assert.equal(r.state.revision,k);
+ assert.equal(r.state.history.length,k<6?0:1);
+}
+assert.deepEqual(L.recordedState(recording,6).state.history[0][3],["resolved","light","physics","noun","illumination"]);
+assert.equal(JSON.stringify(recording),snapshot);
+const damaged=JSON.parse(snapshot);damaged.events[5][1][3]=["resolved","wrong"];
+assert.throws(()=>L.recordedState(damaged,6));
+assert.throws(()=>L.recordedState(recording,recording.events.length+1));
+const recurrent=L.execute("(admit example A) (admit example B) (admit example (rule A B B)) (focus view A) (transition view A B (rule A B B)) (measure) (verify)",true);
+for(let k=0;k<=recurrent.events.length;k++)assert(L.recordedState(recurrent,k).verified);
+assert.deepEqual(L.recordedState(recurrent,recurrent.events.length).state.active,[["view","B"]]);
+console.log("PASS: actual recorded event prefixes, nonactivating inquiry, producing cell, state transition, measure, tamper rejection and immutable playback");
