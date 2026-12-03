@@ -2,6 +2,10 @@
 
 A self-contained browser research and construction environment using the Universe project's C8 JavaScript correspondence. No server, API key, account, private knowledge vault, local model, or ChatGPT session required. GitHub Actions verifies and deploys the static site.
 
+## License and commercial use
+
+Copyright © 2026 Universe Forge copyright holders. **No unauthorized commercial use.** Public access is for personal, educational and noncommercial research/evaluation under the [Limited Public Evaluation License](LICENSE). Commercial use requires prior written permission. Third-party licenses, statutory rights and GitHub platform permissions remain unaffected. This is source-visible software, not an open-source license.
+
 ## What works
 
 - Compose new bounded games from a declarative intention: positions, objects, resource state, conditions, effects, triggers and outcomes.
