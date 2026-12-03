@@ -35,3 +35,16 @@ assert.equal(context.output[7].length,1);assert(context.verified);
 const src=fs.readFileSync(path.join(lib,"context.rel"),"utf8");
 assert.throws(()=>L.execute(src.replace("(step (query light physics noun) (binding light physics noun illumination)","(step (query light physics noun) (binding light weight adjective low-weight)")));
 console.log("PASS: contextual interpretation, nonactivating inquiry, explicit composition, producing cell and wrong-context rejection");
+
+const geo=require("../web/geometry");
+const contract=JSON.parse(fs.readFileSync(path.join(lib,"geometry.json"),"utf8"));
+const m=geo.model(contract,0),close=(a,b)=>assert(Math.abs(a-b)<1e-10);
+close(m.areas.space,3*Math.sqrt(3)/4);close(m.areas.time,Math.PI);close(m.areas.boundary,4);
+assert(m.areas.circleMinusTriangle>0&&m.areas.squareMinusCircle>0);
+assert.deepEqual(m.gaps,{circleMinusTriangle:3,squareMinusCircle:4});
+for(const [x,y] of m.vertices){close(Math.hypot(x,y),1);assert(Math.abs(x)<=1&&Math.abs(y)<=1)}
+for(let t=0;t<=36;t++){const q=geo.model(contract,t);assert.equal(q.cycle*12+q.phase,t);close(Math.hypot(...q.marker),1)}
+assert.deepEqual(m.marker,geo.model(contract,12).marker);assert.notEqual(m.tick,geo.model(contract,12).tick);
+assert.throws(()=>geo.model(contract,37));assert.throws(()=>geo.model(contract,0.5));
+assert.throws(()=>geo.model({...contract,definitions:{...contract.definitions,radius:2}},0));
+console.log("PASS: nested geometry, nonzero gaps, recurrence and distinct occurrences, invalid scope rejected");

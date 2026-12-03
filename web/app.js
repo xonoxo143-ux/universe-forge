@@ -66,3 +66,39 @@ async function loadPublishedExample(name){
 }
 $("loadPublicSpell").onclick=()=>loadPublishedExample("path.rel");
 $("loadContextSpell").onclick=()=>loadPublishedExample("context.rel");
+
+let geoContract=null;
+function renderGeometry(){
+ if(!geoContract)return;
+ try{
+  const m=ForgeGeometry.model(geoContract,Number($("geoTick").value));
+  const point=([x,y])=>[160+135*x,160+135*y];
+  $("geoTriangle").setAttribute("points",m.vertices.map(v=>point(v).join(",")).join(" "));
+  const [x,y]=point(m.marker);$("geoMarker").setAttribute("cx",x);$("geoMarker").setAttribute("cy",y);
+  text("geoPhase","Occurrence "+m.tick+" · Cycle "+m.cycle+" · Phase "+m.phase+" / 12");
+  text("geoMeasures",[
+   "Triangle area: "+m.areas.space.toFixed(6),
+   "Circle area: "+m.areas.time.toFixed(6),
+   "Square area: "+m.areas.boundary.toFixed(6),
+   "Circle − triangle: "+m.areas.circleMinusTriangle.toFixed(6)+" (3 regions)",
+   "Square − circle: "+m.areas.squareMinusCircle.toFixed(6)+" (4 regions)"
+  ].join("\n"));
+  $("geoAdvance").disabled=m.tick>=36;
+  text("geoStatus","Declared public contract realized locally; no external operation.");
+ }catch(e){notice("geoStatus",e)}
+}
+async function openGeometry(){
+ tab("geometry");
+ if(!geoContract){try{
+  const response=await fetch("./library/geometry.json");
+  if(!response.ok)throw Error("Public geometry unavailable");
+  const source=await response.text();if(source.length>4096)throw Error("Geometry contract size limit");
+  const candidate=JSON.parse(source);ForgeGeometry.model(candidate,0);geoContract=candidate;
+ }catch(e){notice("geoStatus",e);return}}
+ renderGeometry();
+}
+$("exampleGeometry").onclick=openGeometry;
+document.querySelector('[data-tab="geometry"]').onclick=openGeometry;
+$("geoTick").oninput=renderGeometry;
+$("geoAdvance").onclick=()=>{if(!geoContract)return;$("geoTick").value=String(Math.min(36,Number($("geoTick").value)+1));renderGeometry()};
+$("geoReset").onclick=()=>{$("geoTick").value="0";renderGeometry()};

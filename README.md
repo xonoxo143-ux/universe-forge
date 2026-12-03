@@ -6,7 +6,7 @@ A self-contained browser research and construction environment using the Univers
 
 Copyright © 2026 Universe Forge copyright holders. **No unauthorized commercial use.** Public access is for personal, educational and noncommercial research/evaluation under the [Limited Public Evaluation License](LICENSE). Commercial use requires prior written permission. Third-party licenses, statutory rights and GitHub platform permissions remain unaffected. This is source-visible software, not an open-source license.
 
-## What works
+## What works\n\n- Explore the project triangle–circle–square space/time/boundary projection with measured gaps and a bounded recurrence control. This is declared plane geometry, not a physical spacetime theory.
 
 - Compose new bounded games from a declarative intention: positions, objects, resource state, conditions, effects, triggers and outcomes.
 - Execute the resulting world, inspect its producing relationships and verify replay.

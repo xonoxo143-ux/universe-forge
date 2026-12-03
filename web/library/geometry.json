@@ -1,0 +1,22 @@
+{
+  "format": "forge-geometric-projection-v1",
+  "definitions": {
+    "triangle": "space",
+    "circle": "time / recurrence",
+    "square": "boundary of space and time",
+    "metric": "Euclidean plane",
+    "radius": 1,
+    "triangleSides": 3,
+    "squareSides": 4,
+    "ticksPerCycle": 12,
+    "maxCycles": 3
+  },
+  "rules": {
+    "triangle": "regular polygon inscribed in circle",
+    "square": "axis-aligned square circumscribed about circle",
+    "phase": "tick modulo ticksPerCycle",
+    "occurrence": "retain tick and completed cycle count",
+    "difference": "retain enclosed area differences and contact points"
+  },
+  "scope": "Project symbolic correspondence and exact declared plane geometry, not a physical spacetime theory."
+}
