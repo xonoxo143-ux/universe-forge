@@ -125,11 +125,20 @@ $("geoTick").oninput=renderGeometry;
 $("geoAdvance").onclick=()=>{if(!geoContract)return;$("geoTick").value=String(Math.min(36,Number($("geoTick").value)+1));renderGeometry()};
 $("geoReset").onclick=()=>{$("geoTick").value="0";renderGeometry()};
 
-let inspector=null,inspectCamera={scale:1,x:0,y:0,angle:0};
+let inspector=null,inspectControls=null,inspectCamera={scale:1,x:0,y:0,angle:0};
 const svgns="http://www.w3.org/2000/svg";
 function svgElement(tag,attrs,label){const e=document.createElementNS(svgns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);if(label!==undefined)e.textContent=label;return e}
 function graphCamera(){const c=inspectCamera,w=600/c.scale,h=420/c.scale;$("inspectGraph").setAttribute("viewBox",[300+c.x-w/2,210+c.y-h/2,w,h].join(" "))}
-function moveInspector(id,d){try{inspector.navigate(id,d);renderInspector()}catch(e){notice("inspectStatus",e)}}
+function renderInspectPreview(){
+ if(!inspectControls)return;
+ const a=inspectControls.current(inspectControls.hovered),b=inspectControls.current(inspectControls.keyboard);
+ text("inspectPreview",[a?"Pointer preview: "+a.label:"Pointer preview: none",b?"Keyboard candidate: "+b.label+" ("+b.direction+")":"Keyboard candidate: none","Selected: "+inspector.node.label].join(" · "));
+ for(const g of $("inspectGraph").querySelectorAll("[data-node]")){
+  g.classList.toggle("candidate",!!b&&g.dataset.node===b.id&&g.dataset.direction===b.direction);
+  g.classList.toggle("preview",!!a&&g.dataset.node===a.id&&g.dataset.direction===a.direction);
+ }
+}
+function moveInspector(id,d){try{inspector.navigate(id,d);inspectControls?.clear();renderInspector();$("inspectGraph").focus({preventScroll:true})}catch(e){notice("inspectStatus",e)}}
 function renderInspector(){
  if(!inspector)return;
  const n=inspector.node,opts=inspector.options(),graph=$("inspectGraph");
@@ -156,23 +165,43 @@ function renderInspector(){
  for(const p of positions){
   const g=svgElement("g",{role:"button",tabindex:"0","aria-label":p.o.direction+": "+p.o.label,style:"cursor:pointer"});
   g.append(svgElement("rect",{x:p.x-70,y:p.y-16,width:140,height:32,rx:8,fill:"#18263a",stroke:"#9ab9ff"}),svgElement("text",{x:p.x,y:p.y+4,fill:"#eaf1fc","font-size":11,"text-anchor":"middle"},p.o.label));
+  g.dataset.node=p.o.id;g.dataset.direction=p.o.direction;
+  g.onpointerenter=()=>{inspectControls.hover(p.o);renderInspectPreview()};
+  g.onpointerleave=()=>{inspectControls.hover(null);renderInspectPreview()};
   g.onclick=()=>moveInspector(p.o.id,p.o.direction);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();moveInspector(p.o.id,p.o.direction)}};graph.append(g)
  }
  graph.append(svgElement("rect",{x:220,y:187,width:160,height:46,rx:10,fill:"#17443f",stroke:"#62dfce","stroke-width":2}),svgElement("text",{x:300,y:215,fill:"#eaf1fc","font-size":13,"text-anchor":"middle"},n.label));
- graphCamera();text("inspectStatus",inspector.moves+" selected transitions · "+(inspector.w.verify()?"Replay verified":"Replay failed")+" · Model time unchanged");
+ graphCamera();renderInspectPreview();text("inspectStatus",inspector.moves+" selected transitions · "+(inspector.w.verify()?"Replay verified":"Replay failed")+" · Model time unchanged");
  text("inspectHistory",JSON.stringify(inspector.w.events.slice(-4),null,2));
 }
 async function openInspector(){
- tab("inspect");if(!inspector){try{const response=await fetch("./library/navigation.json");if(!response.ok)throw Error("Public navigation unavailable");const source=await response.text();if(source.length>100000)throw Error("Public navigation size limit");inspector=new ForgeNavigation.Inspector(JSON.parse(source))}catch(e){notice("inspectStatus",e);return}}renderInspector()
+ tab("inspect");if(!inspector){try{const response=await fetch("./library/navigation.json");if(!response.ok)throw Error("Public navigation unavailable");const source=await response.text();if(source.length>100000)throw Error("Public navigation size limit");const candidate=new ForgeNavigation.Inspector(JSON.parse(source));
+ const controlsResponse=await fetch("./library/controls.json");
+ if(!controlsResponse.ok)throw Error("Control contract unavailable");
+ const controlsText=await controlsResponse.text();if(controlsText.length>4096)throw Error("Control contract size limit");
+ inspectControls=new ForgeNavigation.Controls(JSON.parse(controlsText),candidate);inspector=candidate}catch(e){notice("inspectStatus",e);return}}renderInspector()
 }
 document.querySelector('[data-tab="inspect"]').onclick=openInspector;
-$("inspectReset").onclick=()=>{if(inspector){inspector.reset();renderInspector()}};
+$("inspectReset").onclick=()=>{if(inspector){inspector.reset();inspectControls.clear();renderInspector()}};
 $("inspectZoomIn").onclick=()=>{inspectCamera.scale=Math.min(3,inspectCamera.scale*1.2);graphCamera()};
 $("inspectZoomOut").onclick=()=>{inspectCamera.scale=Math.max(.65,inspectCamera.scale/1.2);graphCamera()};
 $("inspectRotate").onclick=()=>{inspectCamera.angle+=Math.PI/6;renderInspector()};
 $("inspectCameraReset").onclick=()=>{inspectCamera={scale:1,x:0,y:0,angle:0};renderInspector()};
+function inspectorZoom(inward){inspectCamera.scale=inward?Math.min(3,inspectCamera.scale*1.2):Math.max(.65,inspectCamera.scale/1.2);graphCamera()}
+$("inspectGraph").onkeydown=e=>{
+ if(!inspectControls||e.target!==e.currentTarget||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+ const result=inspectControls.key(e.key);if(!result)return;e.preventDefault();
+ if(result.type==="camera"){inspectorZoom(result.action==="zoom-in");return}
+ if(result.type==="select"&&result.candidate){moveInspector(result.candidate.id,result.candidate.direction);return}
+ renderInspectPreview();
+ if(result.direction&&!result.candidate)text("inspectPreview","No "+result.direction+" relationship available. Selected: "+inspector.node.label);
+};
+$("inspectGraph").addEventListener("wheel",e=>{
+ if(!inspector||!$("inspectGraph").contains(document.activeElement))return;
+ if(!e.deltaY||e.ctrlKey||e.metaKey)return;e.preventDefault();inspectorZoom(e.deltaY<0);
+},{passive:false});
 let inspectDrag=null;
-$("inspectGraph").onpointerdown=e=>{if(e.target.closest("g[role=button]"))return;inspectDrag=[e.clientX,e.clientY,inspectCamera.x,inspectCamera.y];e.currentTarget.setPointerCapture(e.pointerId)};
+$("inspectGraph").onpointerdown=e=>{if(e.target.closest("g[role=button]"))return;$("inspectGraph").focus({preventScroll:true});inspectDrag=[e.clientX,e.clientY,inspectCamera.x,inspectCamera.y];e.currentTarget.setPointerCapture(e.pointerId)};
 $("inspectGraph").onpointermove=e=>{if(!inspectDrag)return;const r=e.currentTarget.getBoundingClientRect(),k=600/(Math.max(1,r.width)*inspectCamera.scale);inspectCamera.x=inspectDrag[2]-(e.clientX-inspectDrag[0])*k;inspectCamera.y=inspectDrag[3]-(e.clientY-inspectDrag[1])*k;graphCamera()};
 $("inspectGraph").onpointerup=$("inspectGraph").onpointercancel=()=>{inspectDrag=null};
 openInspector();

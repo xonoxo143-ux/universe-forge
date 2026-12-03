@@ -83,3 +83,29 @@ const recurrent=L.execute("(admit example A) (admit example B) (admit example (r
 for(let k=0;k<=recurrent.events.length;k++)assert(L.recordedState(recurrent,k).verified);
 assert.deepEqual(L.recordedState(recurrent,recurrent.events.length).state.active,[["view","B"]]);
 console.log("PASS: actual recorded event prefixes, nonactivating inquiry, producing cell, state transition, measure, tamper rejection and immutable playback");
+
+// Input interpretation must not select or mutate a world merely on hover,
+// keyboard preview or camera movement. Select only a declared current relation.
+const controlSpec=JSON.parse(fs.readFileSync(path.join(lib,"controls.json"),"utf8"));
+const inputInspector=new nav.Inspector(navSpec),controls=new nav.Controls(controlSpec,inputInspector);
+const initial=JSON.stringify(inputInspector.w.observe());
+const candidate=controls.key("ArrowDown").candidate;
+assert(candidate&&candidate.direction==="down");
+assert.equal(controls.hover(inputInspector.options()[1]).id,inputInspector.options()[1].id);
+assert.equal(controls.key("Enter").candidate.id,candidate.id);
+assert.deepEqual(controls.key("PageUp"),{type:"camera",action:"zoom-in"});
+assert.equal(controls.key("ArrowUp").candidate,null);
+assert.equal(controls.key("Enter").candidate,null);
+assert.equal(JSON.stringify(inputInspector.w.observe()),initial);
+controls.key("ArrowDown");const chosen=controls.key("Enter").candidate;
+inputInspector.navigate(chosen.id,chosen.direction);assert.equal(inputInspector.focus,chosen.id);assert(inputInspector.w.verify());
+assert.equal(controls.current(chosen),null);
+controls.clear();assert.equal(controls.key("Enter").candidate,null);
+assert.equal(controls.key("x"),null);
+assert.throws(()=>new nav.Controls({...controlSpec,bindings:[...controlSpec.bindings,["x","shell"]]},inputInspector));
+for(const n of navSpec.nodes){
+ const q=new nav.Inspector({...navSpec,root:n.id}),c=new nav.Controls(controlSpec,q),before=JSON.stringify(q.w.observe());
+ for(const key of ["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","PageUp","PageDown","Enter","Escape"])c.key(key);
+ assert.equal(JSON.stringify(q.w.observe()),before);
+}
+console.log("PASS: all 26 contexts distinguish pointer/keyboard preview, camera, selection, absent relations and unsupported input");
