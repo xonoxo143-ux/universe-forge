@@ -26,3 +26,12 @@ const example=L.execute(fs.readFileSync(path.join(lib,"path.rel"),"utf8"));
 assert.deepEqual(example.output[3].projection,[["path","middle","destination"]]);
 assert.equal(example.output[3].activation,false);assert(example.verified);
 console.log("PASS: "+receipt.cases.length+" C11 completion comparisons and recruited text-only example");
+
+// Synthetic contextual correspondence, never an external command.
+const context=L.execute(fs.readFileSync(path.join(lib,"context.rel"),"utf8"));
+assert.deepEqual(context.output[5].projection,[["resolved","light","physics","noun","illumination"]]);
+assert.equal(context.output[5].activation,false);assert.equal(context.output[6],true);
+assert.equal(context.output[7].length,1);assert(context.verified);
+const src=fs.readFileSync(path.join(lib,"context.rel"),"utf8");
+assert.throws(()=>L.execute(src.replace("(step (query light physics noun) (binding light physics noun illumination)","(step (query light physics noun) (binding light weight adjective low-weight)")));
+console.log("PASS: contextual interpretation, nonactivating inquiry, explicit composition, producing cell and wrong-context rejection");

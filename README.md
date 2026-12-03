@@ -12,7 +12,7 @@ Copyright © 2026 Universe Forge copyright holders. **No unauthorized commercial
 - Execute the resulting world, inspect its producing relationships and verify replay.
 - Construct Schwarzschild null-geodesic simulations and vary mass, rays and observer markers.
 - Retrieve attributed public Wikipedia references (when the provider is reachable); extract narrowly supported relation definitions and use them as graph operations.
-- Run the browser Relature language subset.
+- Run the browser Relature language subset, including a synthetic contextual-meaning example with explicit inquiry, composition and replay.
 
 ## Boundaries
 
@@ -30,4 +30,4 @@ Source provenance: machine.js is the existing Program 77 portable C8 corresponde
 
 ## Public reference distribution
 
-Actions verifies the selected public text example and synthetic C11 completion fixtures in web/library before Pages deployment. The browser can load and execute the example through Relature. This is a scoped correspondence, not a full C11 port or automatic private synchronization.
+Actions verifies the selected public text examples and synthetic C11 completion fixtures in web/library before Pages deployment. The browser can load and execute the example through Relature. This is a scoped correspondence, not a full C11 port or automatic private synchronization.

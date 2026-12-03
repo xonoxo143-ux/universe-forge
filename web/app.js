@@ -55,12 +55,14 @@ $("runRel").onclick=()=>{try{text("relOutput",JSON.stringify(L.execute($("relSou
 $("intent").value=P.example;$("spec").value=JSON.stringify(P.plan(P.example).spec,null,2);renderLibrary();text("status","Independent browser runtime");
 
 // Same-origin public data, no private repository token or arbitrary code execution.
-$("loadPublicSpell").onclick=async()=>{
+async function loadPublishedExample(name){
  try{
-  const response=await fetch("./library/path.rel");
+  const response=await fetch("./library/"+name);
   if(!response.ok)throw Error("Published example unavailable");
   const source=await response.text();
   if(source.length>16000)throw Error("Published example exceeds source limit");
   L.parse(source);$("relSource").value=source;text("relOutput","Public Relature example loaded; execute explicitly.");
  }catch(e){notice("relOutput",e)}
-};
+}
+$("loadPublicSpell").onclick=()=>loadPublishedExample("path.rel");
+$("loadContextSpell").onclick=()=>loadPublishedExample("context.rel");
