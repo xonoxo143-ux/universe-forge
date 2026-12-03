@@ -89,23 +89,30 @@ console.log("PASS: actual recorded event prefixes, nonactivating inquiry, produc
 const controlSpec=JSON.parse(fs.readFileSync(path.join(lib,"controls.json"),"utf8"));
 const inputInspector=new nav.Inspector(navSpec),controls=new nav.Controls(controlSpec,inputInspector);
 const initial=JSON.stringify(inputInspector.w.observe());
-const candidate=controls.key("ArrowDown").candidate;
+const candidate=controls.key("PageDown").candidate;
 assert(candidate&&candidate.direction==="down");
 assert.equal(controls.hover(inputInspector.options()[1]).id,inputInspector.options()[1].id);
-assert.equal(controls.key("Enter").candidate.id,candidate.id);
-assert.deepEqual(controls.key("PageUp"),{type:"camera",action:"zoom-in"});
-assert.equal(controls.key("ArrowUp").candidate,null);
+assert.equal(controls.key("ArrowRight").candidate.direction,"down");
+assert.equal(controls.key("Enter").type,"select");
+assert.equal(controls.key("PageUp").candidate,null);
 assert.equal(controls.key("Enter").candidate,null);
 assert.equal(JSON.stringify(inputInspector.w.observe()),initial);
-controls.key("ArrowDown");const chosen=controls.key("Enter").candidate;
+controls.key("PageDown");const chosen=controls.key("Enter").candidate;
 inputInspector.navigate(chosen.id,chosen.direction);assert.equal(inputInspector.focus,chosen.id);assert(inputInspector.w.verify());
+controls.clear();const parent=controls.key("PageUp");assert.equal(parent.type,"select");assert.equal(parent.candidate.id,"stage");
+const peer=controls.key("ArrowDown").candidate;assert(peer&&peer.direction==="across");
 assert.equal(controls.current(chosen),null);
 controls.clear();assert.equal(controls.key("Enter").candidate,null);
 assert.equal(controls.key("x"),null);
 assert.throws(()=>new nav.Controls({...controlSpec,bindings:[...controlSpec.bindings,["x","shell"]]},inputInspector));
 for(const n of navSpec.nodes){
  const q=new nav.Inspector({...navSpec,root:n.id}),c=new nav.Controls(controlSpec,q),before=JSON.stringify(q.w.observe());
- for(const key of ["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","PageUp","PageDown","Enter","Escape"])c.key(key);
+ for(const [key,d] of [["PageUp","up"],["PageDown","down"]]){
+  const r=c.key(key),opts=q.options().filter(o=>o.direction===d);
+  assert.equal(r.type,opts.length===1?"select":"preview");
+  if(r.candidate)assert.equal(r.candidate.direction,d);
+ }
+ for(const key of ["ArrowUp","ArrowDown","ArrowLeft","ArrowRight","Enter","Escape"])c.key(key);
  assert.equal(JSON.stringify(q.w.observe()),before);
 }
-console.log("PASS: all 26 contexts distinguish pointer/keyboard preview, camera, selection, absent relations and unsupported input");
+console.log("PASS: all 26 contexts distinguish abstraction levels, peer navigation, explicit selection and absent relations");

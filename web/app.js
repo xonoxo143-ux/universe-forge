@@ -132,8 +132,8 @@ function graphCamera(){const c=inspectCamera,w=600/c.scale,h=420/c.scale;$("insp
 function renderInspectPreview(){
  if(!inspectControls)return;
  const a=inspectControls.current(inspectControls.hovered),b=inspectControls.current(inspectControls.keyboard);
- text("inspectPreview",[a?"Pointer preview: "+a.label:"Pointer preview: none",b?"Keyboard candidate: "+b.label+" ("+b.direction+")":"Keyboard candidate: none","Selected: "+inspector.node.label].join(" · "));
- for(const g of $("inspectGraph").querySelectorAll("[data-node]")){
+ text("inspectPreview",[a?"Pointer preview: "+a.label:"Pointer preview: none",b?"Keyboard candidate: "+b.label+" ("+b.direction+")":"Keyboard candidate: none",inspectControls.level?"Choosing "+inspectControls.level+" level":"Peer navigation","Selected: "+inspector.node.label].join(" · "));
+ for(const g of $("inspect").querySelectorAll("[data-node]")){
   g.classList.toggle("candidate",!!b&&g.dataset.node===b.id&&g.dataset.direction===b.direction);
   g.classList.toggle("preview",!!a&&g.dataset.node===a.id&&g.dataset.direction===a.direction);
  }
@@ -147,8 +147,8 @@ function renderInspector(){
  const labels={down:"Zoom in · constitution",up:"Zoom out · containing model",across:"Move across · related subjects",representation:"Representation · referent"};
  for(const [d,label] of Object.entries(labels)){
   const group=opts.filter(o=>o.direction===d);if(!group.length)continue;
-  groups.append(el("h3",label));const box=el("div",undefined,"actions");
-  for(const o of group){const b=el("button",o.label,"quiet");b.title=o.relation;b.onclick=()=>moveInspector(o.id,d);box.append(b)}groups.append(box)
+  groups.append(el("h3",label));const box=el("div",undefined,"actions relation-grid");
+  for(const o of group){const b=el("button",o.label,"quiet");b.title=o.relation;b.dataset.node=o.id;b.dataset.direction=d;b.onclick=()=>moveInspector(o.id,d);box.append(b)}groups.append(box)
  }
  const actionBox=$("inspectActions");actionBox.replaceChildren();
  const available={
@@ -191,7 +191,6 @@ function inspectorZoom(inward){inspectCamera.scale=inward?Math.min(3,inspectCame
 $("inspectGraph").onkeydown=e=>{
  if(!inspectControls||e.target!==e.currentTarget||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
  const result=inspectControls.key(e.key);if(!result)return;e.preventDefault();
- if(result.type==="camera"){inspectorZoom(result.action==="zoom-in");return}
  if(result.type==="select"&&result.candidate){moveInspector(result.candidate.id,result.candidate.direction);return}
  renderInspectPreview();
  if(result.direction&&!result.candidate)text("inspectPreview","No "+result.direction+" relationship available. Selected: "+inspector.node.label);

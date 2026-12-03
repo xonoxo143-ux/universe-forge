@@ -1,14 +1,50 @@
 {
-  "format":"forge-inspector-controls-v1",
-  "bindings":[
-    ["ArrowUp","preview","up","next"],
-    ["ArrowDown","preview","down","next"],
-    ["ArrowLeft","preview","across","previous"],
-    ["ArrowRight","preview","across","next"],
-    ["PageUp","camera","zoom-in"],
-    ["PageDown","camera","zoom-out"],
-    ["Enter","select","preview"],
-    ["Escape","clear","preview"]
+  "format": "forge-inspector-controls-v1",
+  "bindings": [
+    [
+      "ArrowUp",
+      "preview",
+      "grid",
+      "up"
+    ],
+    [
+      "ArrowDown",
+      "preview",
+      "grid",
+      "down"
+    ],
+    [
+      "ArrowLeft",
+      "preview",
+      "grid",
+      "left"
+    ],
+    [
+      "ArrowRight",
+      "preview",
+      "grid",
+      "right"
+    ],
+    [
+      "PageUp",
+      "level",
+      "up"
+    ],
+    [
+      "PageDown",
+      "level",
+      "down"
+    ],
+    [
+      "Enter",
+      "select",
+      "preview"
+    ],
+    [
+      "Escape",
+      "clear",
+      "preview"
+    ]
   ],
-  "scope":"Focused inspector only; pointer hover is preview, click selects a current declared relationship, dragging and wheel alter projection, and explicit world controls alone request simulation transformations."
+  "scope": "Focused inspector: page keys request containing model or constituents, unique relation selects directly, alternatives are previewed and selected with arrows and Enter. Arrows navigate the active candidate grid, peers by default. Wheel and camera buttons change projection only. No model time advancement."
 }

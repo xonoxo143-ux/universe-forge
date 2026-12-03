@@ -4,3 +4,5 @@
 #inspectGraph{touch-action:none;user-select:none}#inspectGraph g[role=button]:focus rect{stroke:#62dfce;stroke-width:3}#inspectRelations .actions{margin-top:4px}
 
 #inspectGraph:focus-visible{outline:2px solid var(--accent)}#inspectGraph g.preview rect{stroke:#efcf94;stroke-width:2}#inspectGraph g.candidate rect{stroke:#62dfce;stroke-width:3}#inspectPreview{min-height:2.8em}
+
+#inspectRelations .relation-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}#inspectRelations button.candidate{border:2px solid var(--accent)}

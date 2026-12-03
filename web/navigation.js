@@ -40,23 +40,30 @@ class Controls{
  constructor(spec,inspector){
   if(spec?.format!=="forge-inspector-controls-v1"||!Array.isArray(spec.bindings))throw Error("Invalid control contract");
   this.keys=new Map();
-  const allowed={ArrowUp:["preview","up","next"],ArrowDown:["preview","down","next"],ArrowLeft:["preview","across","previous"],ArrowRight:["preview","across","next"],PageUp:["camera","zoom-in"],PageDown:["camera","zoom-out"],Enter:["select","preview"],Escape:["clear","preview"]};
+  const allowed={ArrowUp:["preview","grid","up"],ArrowDown:["preview","grid","down"],ArrowLeft:["preview","grid","left"],ArrowRight:["preview","grid","right"],PageUp:["level","up"],PageDown:["level","down"],Enter:["select","preview"],Escape:["clear","preview"]};
   for(const [key,...op] of spec.bindings){if(!Object.hasOwn(allowed,key)||!C.eq(op,allowed[key])||this.keys.has(key))throw Error("Unsupported input binding");this.keys.set(key,op)}
   if(this.keys.size!==Object.keys(allowed).length)throw Error("Incomplete controls");
-  this.inspector=inspector;this.keyboard=null;this.hovered=null;
+  this.inspector=inspector;this.clear();
  }
  current(candidate){return candidate?this.inspector.options().find(o=>o.id===candidate.id&&o.direction===candidate.direction)||null:null}
  hover(candidate){this.hovered=this.current(candidate);return this.hovered}
- clear(){this.keyboard=null;this.hovered=null}
+ clear(){this.keyboard=null;this.hovered=null;this.level=null}
  key(key){
   const op=this.keys.get(key);if(!op)return null;
-  if(op[0]==="camera")return {type:"camera",action:op[1]};
-  if(op[0]==="clear"){this.keyboard=null;return {type:"preview",candidate:null}}
-  if(op[0]==="select"){const candidate=this.current(this.keyboard);return {type:"select",candidate}}
-  const options=this.inspector.options().filter(o=>o.direction===op[1]);
-  if(!options.length){this.keyboard=null;return {type:"preview",candidate:null,direction:op[1]}}
+  if(op[0]==="clear"){this.keyboard=null;this.level=null;return {type:"preview",candidate:null}}
+  if(op[0]==="select")return {type:"select",candidate:this.current(this.keyboard)};
+  if(op[0]==="level"){
+   const options=this.inspector.options().filter(o=>o.direction===op[1]);
+   this.level=options.length>1?op[1]:null;
+   if(options.length===1){this.keyboard=null;return {type:"select",candidate:options[0]}}
+   this.keyboard=options[0]||null;
+   return {type:"preview",candidate:this.keyboard,direction:op[1]};
+  }
+  const options=this.inspector.options().filter(o=>o.direction===(this.level||"across"));
+  if(!options.length){this.keyboard=null;return {type:"preview",candidate:null,direction:this.level||"across"}}
   const i=options.findIndex(o=>this.keyboard&&o.id===this.keyboard.id&&o.direction===this.keyboard.direction);
-  this.keyboard=options[i<0?(op[2]==="previous"?options.length-1:0):(i+(op[2]==="previous"?-1:1)+options.length)%options.length];
+  const step={up:-2,down:2,left:-1,right:1}[op[2]];
+  this.keyboard=options[i<0?(step<0?options.length-1:0):Math.max(0,Math.min(options.length-1,i+step))];
   return {type:"preview",candidate:this.keyboard};
  }
 }

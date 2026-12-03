@@ -8,7 +8,7 @@ Copyright © 2026 Universe Forge copyright holders. **No unauthorized commercial
 
 ## What works
 
-- Focus the inspector to use arrow keys for relational previews and Enter to select, Page Up/Down for camera zoom; hover previews, click selects, drag pans and focused wheel zooms. Preview and camera operations do not change selected referent or model time.
+- Focus the inspector to use Page Up/Down for containing model/constituents, arrows for peer or level-candidate navigation and Enter to select; hover previews, click selects, drag pans and focused wheel zooms. Preview and camera operations do not change selected referent or model time.
 
 - Record actual Relature transformations and inspect each accepted event and reconstructed intermediate state. Inquiry outputs remain distinct from realized changes. This is symbolic execution recording, not a neural-model thought trace.
 
